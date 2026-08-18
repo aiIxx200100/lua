@@ -1,0 +1,61 @@
+-- ============================================
+-- ⚡ اسکریپت سبک برای دلتا
+-- ============================================
+
+local p=game:GetService("Players").LocalPlayer
+local c=p.Character or p.CharacterAdded:Wait()
+local h=c:WaitForChild("Humanoid")
+local r=c:WaitForChild("HumanoidRootPart")
+
+-- پنل کوچک
+local g=Instance.new("ScreenGui")
+g.Parent=p.PlayerGui
+local f=Instance.new("Frame")
+f.Size=UDim2.new(0,200,0,120)
+f.Position=UDim2.new(0.5,-100,0.5,-60)
+f.BackgroundColor3=Color3.fromRGB(10,10,30)
+f.BorderSizePixel=2
+f.BorderColor3=Color3.fromRGB(0,200,255)
+f.Active=true
+f.Draggable=true
+f.Parent=g
+
+local t=Instance.new("TextLabel")
+t.Size=UDim2.new(1,0,0,25)
+t.Position=UDim2.new(0,0,0,5)
+t.BackgroundTransparency=1
+t.Text="⚡ پنل"
+t.TextColor3=Color3.fromRGB(0,200,255)
+t.TextScaled=true
+t.Font=Enum.Font.GothamBlack
+t.Parent=f
+
+local function btn(text,y,color,cb)
+    local b=Instance.new("TextButton")
+    b.Size=UDim2.new(0.85,0,0,25)
+    b.Position=UDim2.new(0.075,0,0,y)
+    b.BackgroundColor3=color or Color3.fromRGB(30,30,60)
+    b.Text=text
+    b.TextColor3=Color3.fromRGB(255,255,255)
+    b.Font=Enum.Font.GothamBold
+    b.TextScaled=true
+    b.Parent=f
+    b.MouseButton1Click:Connect(cb)
+end
+
+btn("🛡️ گاد",35,Color3.fromRGB(255,0,0),function()h.Health=math.huge end)
+btn("🏃 اسپید",65,Color3.fromRGB(0,150,255),function()h.WalkSpeed=100 end)
+btn("🔄 ریست",95,Color3.fromRGB(150,150,150),function()h.WalkSpeed=16 h.Health=100 end)
+
+local cbtn=Instance.new("TextButton")
+cbtn.Size=UDim2.new(0.2,0,0,20)
+cbtn.Position=UDim2.new(0.8,0,0,95)
+cbtn.BackgroundColor3=Color3.fromRGB(200,0,0)
+cbtn.Text="✕"
+cbtn.TextColor3=Color3.fromRGB(255,255,255)
+cbtn.Font=Enum.Font.GothamBold
+cbtn.TextScaled=true
+cbtn.Parent=f
+cbtn.MouseButton1Click:Connect(function()g:Destroy()end)
+
+print("✅ اسکریپت سبک فعال شد!")
